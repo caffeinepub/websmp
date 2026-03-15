@@ -1,0 +1,271 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Figtree:wght@300..900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Futuristic dark gaming theme */
+    --background: 0.1 0.04 220;
+    --foreground: 0.95 0.02 220;
+    --card: 0.16 0.04 220;
+    --card-foreground: 0.95 0.02 220;
+    --popover: 0.14 0.05 220;
+    --popover-foreground: 0.95 0.02 220;
+    --primary: 0.75 0.18 200;
+    --primary-foreground: 0.08 0.03 220;
+    --secondary: 0.65 0.16 145;
+    --secondary-foreground: 0.08 0.03 220;
+    --muted: 0.2 0.04 220;
+    --muted-foreground: 0.55 0.04 220;
+    --accent: 0.7 0.15 285;
+    --accent-foreground: 0.95 0.02 220;
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.99 0 0;
+    --border: 0.25 0.05 220;
+    --input: 0.2 0.04 220;
+    --ring: 0.75 0.18 200;
+    --radius: 0.75rem;
+    --chart-1: 0.75 0.18 200;
+    --chart-2: 0.65 0.16 145;
+    --chart-3: 0.7 0.15 285;
+    --chart-4: 0.82 0.18 75;
+    --chart-5: 0.6 0.2 25;
+    --sidebar: 0.13 0.04 220;
+    --sidebar-foreground: 0.95 0.02 220;
+    --sidebar-primary: 0.75 0.18 200;
+    --sidebar-primary-foreground: 0.08 0.03 220;
+    --sidebar-accent: 0.18 0.04 220;
+    --sidebar-accent-foreground: 0.95 0.02 220;
+    --sidebar-border: 0.25 0.05 220;
+    --sidebar-ring: 0.75 0.18 200;
+
+    /* Gaming custom tokens */
+    --neon-cyan: oklch(0.75 0.18 200);
+    --neon-green: oklch(0.65 0.16 145);
+    --neon-gold: oklch(0.82 0.18 75);
+    --neon-purple: oklch(0.7 0.15 285);
+    --glass-bg: oklch(0.16 0.05 220 / 0.7);
+    --glass-border: oklch(0.75 0.18 200 / 0.2);
+    --glass-border-gold: oklch(0.82 0.18 75 / 0.6);
+
+    /* Legacy spring aliases for backwards compat */
+    --spring-green: oklch(0.65 0.16 145);
+    --spring-mint: oklch(0.2 0.05 200);
+    --spring-sky: oklch(0.75 0.18 200);
+    --spring-pink: oklch(0.7 0.15 285);
+    --spring-lavender: oklch(0.7 0.15 285);
+    --spring-gold: oklch(0.82 0.18 75);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 700;
+  }
+}
+
+/* ---- Neon Glow Keyframes ---- */
+@keyframes neonPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 8px 2px oklch(0.75 0.18 200 / 0.4), 0 0 24px 4px
+      oklch(0.75 0.18 200 / 0.2);
+  }
+  50% {
+    box-shadow: 0 0 16px 4px oklch(0.75 0.18 200 / 0.6), 0 0 48px 8px
+      oklch(0.75 0.18 200 / 0.3);
+  }
+}
+@keyframes goldPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 8px 2px oklch(0.82 0.18 75 / 0.5), 0 0 24px 6px
+      oklch(0.82 0.18 75 / 0.25);
+  }
+  50% {
+    box-shadow: 0 0 20px 6px oklch(0.82 0.18 75 / 0.7), 0 0 48px 12px
+      oklch(0.82 0.18 75 / 0.4);
+  }
+}
+@keyframes auroraShift {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scaleX(1.05);
+  }
+}
+@keyframes floatParticle {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.6;
+  }
+  33% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 1;
+  }
+  66% {
+    transform: translateY(-10px) translateX(-8px);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.6;
+  }
+}
+
+/* ---- Falling Petals (Neon Tinted) ---- */
+@keyframes petalFall {
+  0% {
+    transform: translateY(-60px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(110vh) translateX(60px) rotate(720deg);
+    opacity: 0;
+  }
+}
+@keyframes petalSway {
+  0%,
+  100% {
+    margin-left: 0;
+  }
+  25% {
+    margin-left: 30px;
+  }
+  75% {
+    margin-left: -30px;
+  }
+}
+
+.petal {
+  position: fixed;
+  top: 0;
+  pointer-events: none;
+  z-index: 9999;
+  animation: petalFall linear infinite, petalSway ease-in-out infinite;
+  will-change: transform, opacity;
+  filter: hue-rotate(160deg) brightness(1.2);
+}
+
+/* ---- Spring / Loading Transition ---- */
+@keyframes barGrow {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+.spring-transition-bar {
+  animation: barGrow 3s ease-in-out forwards;
+}
+
+/* ---- Dark Glassmorphism ---- */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-solid {
+  background: oklch(0.16 0.04 220 / 0.95);
+  border: 1px solid oklch(0.28 0.06 220);
+}
+
+/* ---- Rank Gold Glow (Legend) ---- */
+.rank-gold-glow {
+  border: 2px solid oklch(0.82 0.18 75 / 0.8) !important;
+  animation: goldPulse 2.5s ease-in-out infinite;
+}
+
+/* ---- Neon Cyan Glow ---- */
+.neon-glow {
+  animation: neonPulse 2s ease-in-out infinite;
+}
+
+/* ---- Hover Lift (gaming) ---- */
+.hover-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 48px oklch(0.75 0.18 200 / 0.2);
+}
+
+/* ---- Donut Button (neon cyan) ---- */
+.donut-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 40px;
+  border-radius: 9999px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  background: linear-gradient(
+    135deg,
+    oklch(0.75 0.18 200),
+    oklch(0.65 0.16 145)
+  );
+  color: oklch(0.08 0.03 220);
+  border: 3px solid oklch(0.85 0.2 200);
+  box-shadow: 0 0 0 6px oklch(0.75 0.18 200 / 0.15), 0 6px 24px
+    oklch(0.75 0.18 200 / 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+}
+.donut-btn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 0 8px oklch(0.75 0.18 200 / 0.25), 0 10px 36px
+    oklch(0.75 0.18 200 / 0.55);
+}
+.donut-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.12 0.04 220);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.3 0.08 220);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.75 0.18 200 / 0.5);
+}
